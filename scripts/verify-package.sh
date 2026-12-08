@@ -7,6 +7,14 @@ template="gridlabs-gridpool/templates/boot_portal_config.json.template"
 for script in gridlabs-gridpool/templates/*.sh; do sh -n "$script"; done
 ruby -e 'require "yaml"; YAML.load_file(ARGV[0])' "$compose"
 ruby -e 'require "yaml"; YAML.load_file(ARGV[0])' gridlabs-gridpool/umbrel-app.yml
+
+ruby -ryaml -e '
+  services = YAML.load_file(ARGV.fetch(0)).fetch("services")
+  expected = {"driver" => "json-file", "options" => {"max-size" => "10m", "max-file" => "3"}}
+  %w[gridpool sv2].each do |name|
+    abort "#{name} is missing the bounded Docker log policy" unless services.fetch(name)["logging"] == expected
+  end
+' "$compose"
 package_version="$(ruby -e 'require "yaml"; puts YAML.load_file(ARGV[0]).fetch("version")' gridlabs-gridpool/umbrel-app.yml)"
 
 references="$(grep -oE 'ghcr\.io/[^ @]+@sha256:[0-9a-f]{64}' "$compose" | sort -u)"
