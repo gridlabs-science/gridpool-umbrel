@@ -41,6 +41,11 @@ services:
         set +a
         exec /bin/sh /templates/gridpool-entrypoint.sh
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     stop_grace_period: 30s
     environment:
       BOOT_PORTAL_LOCAL_CONFIG_PATH: /shared/boot_portal_config.local.json
@@ -67,6 +72,11 @@ services:
         condition: service_started
     entrypoint: ["/bin/sh", "/templates/sv2-entrypoint.sh"]
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     stop_signal: SIGINT
     environment:
       APP_BITCOIN_NODE_IP: ${APP_BITCOIN_NODE_IP}

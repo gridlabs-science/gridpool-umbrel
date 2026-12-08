@@ -75,6 +75,10 @@ Upgrade by replacing the app definition and recreating the app containers while
 leaving `gridlabs-gridpool/data` in place. After startup, verify that the node ID,
 payout address, Bitcoin authority, and SV2 authority are unchanged.
 
+GridPool and native SV2 each retain up to three 10 MiB Docker log files.
+Container recreation applies these settings and discards the old container
+logs. Save a short diagnostic tail first if needed.
+
 For recovery, reinstall the same or a compatible package version, stop it,
 restore the saved data directory, then start the app. Deleting `pool_state.json`
 is not a supported recovery procedure. A normal Umbrel uninstall may remove app
